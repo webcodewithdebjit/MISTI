@@ -1,0 +1,6 @@
+{
+  "name": "MISTI",
+  "description": "MISTI — Connect. Share. Discover. An editorial social networking platform for creators, communities, and authentic visual storytelling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

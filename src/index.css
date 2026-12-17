@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --misti-primary: #6E3449;
+    --misti-secondary: #A65D73;
+    --misti-bg: #FAF7F3;
+    --misti-surface: #FFFFFF;
+    --misti-soft-pink: #F3E4E8;
+    --misti-text: #292326;
+    --misti-muted: #8A7D82;
+    --misti-border: #EDE5E5;
+  }
+
+  .dark {
+    --misti-primary: #D48DA3;
+    --misti-secondary: #A65D73;
+    --misti-bg: #171215;
+    --misti-surface: #211A1E;
+    --misti-soft-pink: #35232C;
+    --misti-text: #F7F1F3;
+    --misti-muted: #B2A3A9;
+    --misti-border: #362B30;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    background-color: var(--misti-bg);
+    color: var(--misti-text);
+    overflow-x: clip;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  :where(button, a, select, input[type='checkbox'], summary):focus-visible {
+    outline: 2px solid var(--misti-primary);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.story-ring {
+  background: linear-gradient(135deg, #6E3449 0%, #A65D73 55%, #D99AA9 100%);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(110, 52, 73, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(110, 52, 73, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
